@@ -1,0 +1,55 @@
+# cloudbase-gift-quota-claim — example config.
+# Copy to config.yaml and fill in your own values.
+# Every value below is an EXAMPLE, not a recommendation.
+
+# Days left at or below which a pack counts as expiring soon
+# (example: 7).
+expiring_soon_days: 7
+
+# Units of quota to leave untouched in every pack, never burned
+# (example: 100).
+reserve: 100
+
+# Channels that consume gift quota (example list — see README
+# for the rules; do not add a channel here until one test call
+# has been reconciled against the balance).
+gift_channels:
+  - miniprogram-frontend-sdk
+  - cloud-function-timer
+
+# Channels that consume resource points instead of gift quota.
+resource_point_channels:
+  - server-proxy-direct
+  - cloud-function-http
+
+# Environments to claim gift quota for (example ids, names,
+# dates and numbers only — replace them all). A pack needs a
+# non-negative remaining amount and at least one of pack_expiry
+# / reset_day.
+environments:
+  - env_id: example-env-a
+    # Example channels configured for this environment.
+    channels:
+      - miniprogram-frontend-sdk
+      - cloud-function-timer
+    # Example: one test call has been reconciled for this env.
+    reconciled: true
+    packs:
+      - name: example-pack-a
+        # Example date: the pack expires on this day (YYYY-MM-DD).
+        pack_expiry: 2026-12-05
+        # Example number: units of gift quota left in this pack.
+        remaining: 5000
+      - name: example-pack-b
+        # Example day: quota resets on the 1st of each month.
+        reset_day: 1
+        # Example number: units of gift quota left in this pack.
+        remaining: 8000
+  - env_id: example-env-b
+    channels:
+      - server-proxy-direct
+    reconciled: false
+    packs:
+      - name: example-pack-c
+        pack_expiry: 2027-01-15
+        remaining: 3000
